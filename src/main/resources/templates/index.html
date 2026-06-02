@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pokedex</title>
+
+    <style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #e3350d;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #e3350d;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c22d0b;
+}
+
+.card {
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 260px;
+}
+
+.card img {
+    width: 160px;
+}
+
+.type {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+}
+
+/* TYPE COLORS */
+.fire { background: #f08030; }
+.water { background: #6890f0; }
+.grass { background: #78c850; }
+.electric { background: #f8d030; color: black; }
+.psychic { background: #f85888; }
+.dragon { background: #7038f8; }
+.rock { background: #b8a038; }
+.ghost { background: #705898; }
+.normal { background: #a8a878; }
+.fighting { background: #c03028; }
+.ice { background: #98d8d8; color: black; }
+.poison { background: #a040a0; }
+.flying { background: #a890f0; }
+    </style>
+<body>
+
+<h1>My Pokédex</h1>
+
+<input type="text" id="pokemonName" placeholder="Enter pokemon name">
+<button onclick="getPokemon()">Search</button>
+
+<div id="result"></div>
+
+
+<script>
+    async function getPokemon() {
+    let name = document.getElementById("pokemonName").value.trim();
+
+    if (!name) {
+        document.getElementById("result").innerHTML =
+            "<p>Please enter a Pokémon name</p>";
+        return;
+    }
+
+    try {
+        let response = await fetch("/pokemon/" + name);
+
+        if (!response.ok) {
+            throw new Error("Not found");
+        }
+
+        let data = await response.json();
+
+        document.getElementById("result").innerHTML = `
+            <div class="card">
+                <h2>${data.name.toUpperCase()}</h2>
+                <img src="${data.image}" />
+                <p>Height: ${data.height}</p>
+                <p>Weight: ${data.weight}</p>
+                <div class="type ${data.type}">${data.type}</div>
+            </div>
+        `;
+
+    } catch (error) {
+        document.getElementById("result").innerHTML =
+            "<p style='color:red;'>Pokémon not found</p>";
+    }
+}
+</script>
+
+</body>
+</html>
